@@ -1,110 +1,397 @@
 # RepoPilot
 
-RepoPilot is an open-source contribution assistant for people starting to contribute. It includes a React and TypeScript frontend and a separate FastAPI backend for repository analysis, beginner issue discovery, setup guidance, and pull request preparation.
+### From finding a repository to making your first contribution.
 
-## Requirements
+RepoPilot is an open-source contribution assistant designed to make contributing to GitHub projects less intimidating, especially for developers making their first open-source contribution.
 
-- Node.js 20.19+ or 22.12+ (Node.js 24 LTS is suitable)
-- npm
-- Python 3.10+
-- Windows PowerShell
+Finding a suitable repository is only the beginning. Understanding its codebase, discovering beginner-friendly issues, setting up the development environment, and preparing a pull request can be overwhelming.
 
-## Project layout
+RepoPilot brings these steps together in one place, helping contributors move from repository discovery to pull request preparation.
 
-- `apps/web`: React, TypeScript, and Vite frontend
-- `apps/api`: FastAPI routes, repository and issue search services, and GitHub REST integration
-- `docs`: project documentation
-- `.github`: GitHub contribution and repository configuration
+---
 
-The frontend and backend dependencies are managed independently. The frontend uses npm; the backend uses a Python virtual environment and `requirements.txt`.
+## Overview
 
-## Windows PowerShell setup
+**The problem**
 
-Run each app in its own PowerShell window. Start in the repository root (`D:\projects\RepoPilot` in the default local setup).
+Getting started with open source often involves navigating multiple GitHub pages, reading lengthy documentation, searching through issues, understanding unfamiliar setup instructions, and figuring out how to prepare a meaningful pull request.
 
-### Frontend
+For beginners, these steps can become barriers to making their first contribution.
 
-```powershell
-cd apps\web
-Copy-Item .env.example .env
-npm install
-npm run dev
+**The solution**
+
+RepoPilot simplifies this journey through four integrated tools:
+
+- Analyze public GitHub repositories.
+- Discover beginner-friendly issues.
+- Extract documented project setup instructions.
+- Prepare structured pull request descriptions.
+
+The goal is simple: help developers spend less time figuring out where to start and more time contributing.
+
+---
+
+## Features
+
+### 01. Repository Analyzer
+
+Understand a repository before investing time in contributing.
+
+- Analyze public GitHub repositories using their URLs.
+- View repository owner, description and programming language.
+- Explore stars, forks and open issue counts.
+- View repository creation date.
+- Access the original GitHub repository directly.
+
+### 02. Beginner-Friendly Issue Finder
+
+Find real open-source issues that are suitable for getting started.
+
+- Search issues labelled `good first issue`.
+- Search issues labelled `help wanted`.
+- Search using either label.
+- Filter by programming language.
+- Sort results by recent updates.
+- Load additional results through pagination.
+- Open the original GitHub issue directly.
+
+Pull requests are excluded from issue results.
+
+### 03. Repository Setup Guide
+
+Understand how to get a project running using its existing documentation.
+
+- Retrieve README content from public GitHub repositories.
+- Extract documented prerequisites and dependencies.
+- Organize installation and configuration instructions.
+- Identify development and testing commands.
+- Preserve original commands and their README context.
+- Copy individual commands.
+- Clearly identify sections that are not documented.
+
+The extraction process is rule-based. It does not invent missing setup instructions.
+
+### 04. Pull Request Preparation Assistant
+
+Prepare a structured pull request before submitting your contribution.
+
+- Retrieve issue information from public GitHub repositories.
+- Accept issue URLs or repository URLs with issue numbers.
+- Generate an editable pull request description.
+- Organize the description into useful sections.
+- Provide a contribution readiness checklist.
+- Track checklist progress based on user selections.
+- Copy the prepared description.
+
+The assistant prepares PR content but does not automatically submit pull requests or verify that checklist items have actually been completed.
+
+---
+
+## How RepoPilot Works
+
+The four features follow a natural open-source contribution workflow.
+
+```text
+       REPOSITORY DISCOVERY
+                |
+                v
+       REPOSITORY ANALYSIS
+                |
+                v
+       ISSUE DISCOVERY
+                |
+                v
+       PROJECT SETUP
+                |
+                v
+       PULL REQUEST PREPARATION
+                |
+                v
+       READY TO CONTRIBUTE
 ```
 
-Open the Vite URL printed in the terminal, usually `http://localhost:5173`.
+---
 
-### Backend
+## Technology Stack
 
-In a second PowerShell window:
+| Layer | Technologies |
+|---|---|
+| Frontend | React, TypeScript, Vite |
+| Backend | Python, FastAPI |
+| API Integration | GitHub REST API |
+| Frontend Testing | Vitest |
+| Backend Testing | pytest |
+| Version Control | Git, GitHub |
+
+---
+
+## Architecture
+
+RepoPilot follows a frontend-backend architecture with separated API, service and integration layers.
+
+```text
+RepoPilot
+|
++-- Frontend
+|   |
+|   +-- React
+|   +-- TypeScript
+|   +-- Vite
+|   |
+|   +-- Repository Analyzer
+|   +-- Issue Finder
+|   +-- Setup Guide
+|   +-- PR Preparation
+|
++-- Backend
+    |
+    +-- FastAPI
+    |
+    +-- API Routes
+    |
+    +-- Services
+    |   +-- Repository Analysis
+    |   +-- Issue Search
+    |   +-- Setup Extraction
+    |   +-- PR Preparation
+    |
+    +-- GitHub Integration
+         |
+         +-- GitHub REST API
+```
+
+The frontend communicates with the FastAPI backend. GitHub API requests and optional authentication are handled on the backend, keeping credentials out of frontend code.
+
+---
+
+## Project Structure
+
+```text
+RepoPilot/
+|
++-- apps/
+|   |
+|   +-- web/
+|   |   +-- src/
+|   |       +-- app/
+|   |       +-- components/
+|   |       +-- features/
+|   |       +-- lib/
+|   |       +-- styles/
+|   |
+|   +-- api/
+|       +-- app/
+|       |   +-- api/
+|       |   +-- core/
+|       |   +-- integrations/
+|       |   +-- services/
+|       |
+|       +-- tests/
+|
++-- docs/
+|
++-- .github/
+|
++-- README.md
+```
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+Make sure you have the following installed:
+
+- Node.js and npm
+- Python 3
+- Git
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Deepika-shree/RepoPilot.git
+cd RepoPilot
+```
+
+### 2. Set up the backend
+
+Navigate to the API directory:
+
+```bash
+cd apps/api
+```
+
+Create a virtual environment:
+
+**Windows PowerShell**
 
 ```powershell
-cd apps\api
 py -3 -m venv .venv
 .\.venv\Scripts\Activate.ps1
-Copy-Item .env.example .env
-python -m pip install --upgrade pip
+```
+
+**macOS / Linux**
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+Install dependencies:
+
+```bash
 python -m pip install -r requirements.txt
+```
+
+Create the environment file:
+
+**Windows PowerShell**
+
+```powershell
+Copy-Item .env.example .env
+```
+
+**macOS / Linux**
+
+```bash
+cp .env.example .env
+```
+
+Start the backend:
+
+```bash
 python -m uvicorn app.main:app --reload --env-file .env
 ```
 
-If PowerShell blocks virtual environment activation, use this command for the current window, then activate again:
+The backend should now be available at:
 
-```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+- API: http://127.0.0.1:8000
+- API documentation: http://127.0.0.1:8000/docs
+
+### 3. Set up the frontend
+
+Open a second terminal:
+
+```bash
+cd apps/web
 ```
 
-The API runs at `http://127.0.0.1:8000`. Check its health endpoint with:
+Install dependencies:
 
-```powershell
-Invoke-RestMethod http://127.0.0.1:8000/health
+```bash
+npm install
 ```
 
-Expected response:
+Create the frontend environment file:
 
-```text
-status
-------
-ok
-```
-
-The interactive API documentation is available at `http://127.0.0.1:8000/docs`.
-
-The repository analyzer accepts URLs such as `https://github.com/psf/requests`. Its API endpoint is `GET /api/repositories/analyze?url=...` and returns current public repository details from GitHub.
-
-The beginner-friendly issue finder searches open issues in public repositories using the `good first issue` and `help wanted` labels. It can narrow results by language, sorts by most recently updated, and loads additional result pages on request. Pull requests are excluded. Its API endpoint is `GET /api/issues/search` with repeated `labels` query parameters, for example `?labels=good-first-issue&labels=help-wanted&language=Python&page=1`. GitHub Search provides at most 1,000 results per query, so pagination stops at that limit.
-
-The repository setup guide retrieves the root README from GitHub and organizes documented prerequisites, installation steps, configuration, run instructions, and tests. It supports Markdown, reStructuredText, plain text, and AsciiDoc, preserves commands for copying, and marks undocumented sections explicitly. Its API endpoint is `GET /api/repositories/setup-guide?url=...`.
-
-The pull request preparation assistant retrieves a public issue and uses its actual title and link in an editable PR description draft. Unknown implementation and testing details remain placeholders. Its readiness checklist only reports the boxes the contributor selects; it does not verify code. The API endpoint is `GET /api/pull-request-prep/issue` and accepts either `issue_url` or `repository_url` with `issue_number`.
-
-## Backend tests
-
-From `apps\api`, install the development test dependency and run the offline tests:
+**Windows PowerShell**
 
 ```powershell
-python -m pip install -r requirements-dev.txt
+Copy-Item .env.example .env
+```
+
+**macOS / Linux**
+
+```bash
+cp .env.example .env
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Open the local URL displayed by Vite, usually:
+
+http://localhost:5173
+
+---
+
+## Environment Configuration
+
+RepoPilot uses environment variables to configure the application.
+
+Refer to the following example files:
+
+- `apps/api/.env.example`
+- `apps/web/.env.example`
+
+Copy these files to `.env` and configure the values required by the application.
+
+An optional GitHub token can be configured on the backend to help with GitHub API rate limits.
+
+**Never commit actual `.env` files, access tokens, or credentials.**
+
+---
+
+## Running Tests
+
+### Backend tests
+
+From `apps/api`, activate the virtual environment and run:
+
+```bash
 python -m pytest
 ```
 
-From `apps\web`, run the focused frontend interaction test and production build:
+Optional live GitHub API tests can be enabled using:
 
 ```powershell
-npm test
+$env:REPOPILOT_RUN_LIVE_GITHUB_TESTS="1"
+python -m pytest
+```
+
+### Frontend tests
+
+From `apps/web`, run the test command configured in `package.json`.
+
+### Production build
+
+```bash
 npm run build
 ```
 
-The suite also includes opt-in live checks for repository details, beginner issue search, README setup extraction, and pull request preparation from a real issue:
+---
 
-```powershell
-$env:REPOPILOT_RUN_LIVE_GITHUB_TESTS = "1"
-python -m pytest tests\test_live_github.py tests\test_live_issues.py tests\test_live_setup_guide.py tests\test_live_pull_request_prep.py
-Remove-Item Env:REPOPILOT_RUN_LIVE_GITHUB_TESTS
-```
+## Limitations
 
-## Configuration
+- GitHub API rate limits apply to repository analysis, issue search and README retrieval.
+- GitHub Search API limits results to a maximum of 1,000 per query.
+- README extraction is rule-based; unusual documentation structures may not be fully recognized.
+- Setup instructions not documented in a README are not fabricated.
+- Pull request readiness is based on user-selected checklist items, not automatic code verification.
+- The application currently focuses on public GitHub repositories.
 
-Copy each `.env.example` to `.env` for local configuration. The `.env` files are ignored by Git. Vite reads frontend variables prefixed with `VITE_`; the backend reads its settings from the process environment and Uvicorn loads the local `.env` file for development. An optional `GITHUB_TOKEN` can be set only in `apps\api\.env` to raise GitHub's unauthenticated API rate limit; it is never sent to the frontend.
+---
 
-## Development status
+## Contributing
 
-All four RepoPilot features are implemented: repository analysis, beginner-friendly issue discovery, README-based setup guidance, and pull request preparation.
+Contributions, suggestions and improvements are welcome.
+
+If you would like to contribute:
+
+1. Fork the repository.
+2. Create a feature branch.
+3. Make your changes.
+4. Run the relevant tests.
+5. Submit a pull request with a clear description.
+
+Please read [CONTRIBUTING.md](.github/CONTRIBUTING.md) before submitting contributions.
+
+---
+
+## Project
+
+**RepoPilot** is being developed as an open-source contribution assistant.
+
+The project aims to make the open-source contribution process more approachable, structured and accessible to developers at every experience level.
+
+If you find the project useful, consider giving the repository a star and sharing it with other developers.
+
+**Repository:** https://github.com/Deepika-shree/RepoPilot
+
+---
+
+*Built to make the first contribution a little less intimidating.*
