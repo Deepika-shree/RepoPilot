@@ -110,9 +110,9 @@ export default function SetupGuide() {
   const isLoading = view.status === 'loading'
 
   return (
-    <main className="page-shell">
+    <main id="main-content" className="page-shell feature-page" tabIndex={-1}>
       <header className="page-header">
-        <p className="eyebrow">RepoPilot</p>
+        <p className="eyebrow">03 / Repository setup</p>
         <h1>Repository setup guide</h1>
         <p className="intro">Review setup instructions documented in a public GitHub repository README.</p>
       </header>

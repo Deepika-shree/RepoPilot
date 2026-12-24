@@ -11,6 +11,12 @@ type PrepState =
   | { status: 'success'; issue: PullRequestIssueContext }
   | { status: 'error'; message: string }
 
+const readinessGroups = [
+  { title: 'Code and scope', keys: ['conventions', 'focused'] },
+  { title: 'Testing', keys: ['tests-updated', 'tests-run'] },
+  { title: 'Review and submission', keys: ['documentation', 'secrets', 'description', 'issue-linked'] },
+] as const
+
 function formatDraft(request: PullRequestPreparation): string {
   return request.draft_description
 }
@@ -26,7 +32,16 @@ function IssueSummary({ issue }: { issue: PullRequestIssueContext }) {
         <a className="repository-link" href={issue.url} target="_blank" rel="noreferrer">Open original issue</a>
       </div>
       <p className="prep-issue-description">{issue.description || 'This issue has no description.'}</p>
-      <p className="issue-labels"><span>Labels: </span>{issue.labels.length ? issue.labels.join(', ') : 'None'}</p>
+      <p className="issue-labels">
+        <span className="issue-labels-caption">Labels</span>
+        {issue.labels.length > 0 ? (
+          issue.labels.map((label, index) => (
+            <span className="issue-label-chip" key={`${label}-${index}`}>{label}</span>
+          ))
+        ) : (
+          <span className="issue-labels-caption">None</span>
+        )}
+      </p>
     </section>
   )
 }
@@ -88,9 +103,9 @@ export default function PullRequestPrep() {
   const progress = Math.round((completedCount / readinessChecklist.length) * 100)
 
   return (
-    <main className="page-shell">
+    <main id="main-content" className="page-shell feature-page" tabIndex={-1}>
       <header className="page-header">
-        <p className="eyebrow">RepoPilot</p>
+        <p className="eyebrow">04 / Pull request</p>
         <h1>Pull request preparation</h1>
         <p className="intro">Use an issue as context for an editable pull request description and a contributor checklist.</p>
       </header>
@@ -217,20 +232,31 @@ export default function PullRequestPrep() {
               <progress value={completedCount} max={readinessChecklist.length} aria-label="Selected checklist items" />
               <span>{completedCount} of {readinessChecklist.length} selected ({progress}%)</span>
             </div>
-            <ul className="readiness-list">
-              {readinessChecklist.map((item) => (
-                <li key={item.key}>
-                  <label className="checkbox-label">
-                    <input
-                      type="checkbox"
-                      checked={Boolean(checkedItems[item.key])}
-                      onChange={() => toggleChecklistItem(item.key)}
-                    />
-                    {item.label}
-                  </label>
-                </li>
+            <div className="readiness-groups">
+              {readinessGroups.map((group) => (
+                <section className="readiness-group" key={group.title} aria-label={group.title}>
+                  <h3>{group.title}</h3>
+                  <ul className="readiness-list">
+                    {group.keys.map((key) => {
+                      const item = readinessChecklist.find((checklistItem) => checklistItem.key === key)
+                      if (!item) return null
+                      return (
+                        <li key={item.key}>
+                          <label className="checkbox-label">
+                            <input
+                              type="checkbox"
+                              checked={Boolean(checkedItems[item.key])}
+                              onChange={() => toggleChecklistItem(item.key)}
+                            />
+                            {item.label}
+                          </label>
+                        </li>
+                      )
+                    })}
+                  </ul>
+                </section>
               ))}
-            </ul>
+            </div>
           </section>
         </>
       )}

@@ -44,7 +44,14 @@ function IssueRow({ issue }: { issue: BeginnerIssue }) {
       </h3>
       <p className="issue-excerpt">{issue.excerpt || 'No description provided.'}</p>
       <p className="issue-labels">
-        <span>Labels: </span>{issue.labels.join(', ')}
+        <span className="issue-labels-caption">Labels</span>
+        {issue.labels.length > 0 ? (
+          issue.labels.map((label, index) => (
+            <span className="issue-label-chip" key={`${label}-${index}`}>{label}</span>
+          ))
+        ) : (
+          <span className="issue-labels-caption">None</span>
+        )}
       </p>
     </li>
   )
@@ -131,9 +138,9 @@ export default function IssueFinder() {
   const isLoading = view.status === 'loading'
 
   return (
-    <main className="page-shell">
+    <main id="main-content" className="page-shell feature-page" tabIndex={-1}>
       <header className="page-header">
-        <p className="eyebrow">RepoPilot</p>
+        <p className="eyebrow">02 / Issue discovery</p>
         <h1>Beginner-friendly issues</h1>
         <p className="intro">Find open issues labeled for contributors getting started across public GitHub repositories.</p>
       </header>
